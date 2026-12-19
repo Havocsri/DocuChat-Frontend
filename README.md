@@ -10,23 +10,38 @@
 
 - Created a PDF upload section.
 - Supports selecting multiple PDF files.
-- Displays selected PDF file names.
+- Displays selected and uploaded PDF file names.
 - Allows removing individual files.
 - Added an option to remove all selected files.
-- Added an upload button.
 - Added PDF file type validation.
 - Added a 5 MB file size limit.
 - Connected PDF upload with the backend API.
-- Displays uploaded PDF documents.
-- Added loading state during upload.
-- Added success and error notifications using React Toastify.
+- Added loading state and notifications using React Toastify.
+
+## Chat Section
+
+- Created a chat interface to ask questions about uploaded PDFs.
+- Connected the chat section with the backend API.
+- Passed document IDs from the upload section to the chat section.
+- Displays answers based on uploaded documents.
+- Added loading and error handling.
+- Added Markdown rendering for chatbot responses.
+
+## Features Section
+
+- Added a features section to highlight DocuChat functionalities.
+- Created responsive feature cards.
+
+## Home Page
+
+- Integrated Navbar, PDF Upload, Chat, and Features sections.
+- Added smooth scrolling for navigation links.
 
 ## API Setup
 
 - Created a separate API service using Axios.
 - Configured the backend API base URL.
-- Used FormData to send multiple PDF files to the backend.
-
+- Used FormData to upload multiple PDF files.
 
 ### Install Dependencies
 - npm install
