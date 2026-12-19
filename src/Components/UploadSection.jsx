@@ -3,33 +3,33 @@ import { FaCloudUploadAlt, FaFilePdf, FaTimes } from "react-icons/fa";
 import { toast } from "react-toastify";
 import API from "../API/Api";
 
-function UploadSection() {
+function UploadSection({ setDocumentIds }) {
   const [files, setFiles] = useState([]);
   const [uploadedFiles, setUploadedFiles] = useState([]);
-  const [loading, setLoading] = useState(false); 
+  const [loading, setLoading] = useState(false);
 
   // Select PDF files
-const handleFileChange = (e) => {
-  const selectedFiles = Array.from(e.target.files);
+  const handleFileChange = (e) => {
+    const selectedFiles = Array.from(e.target.files);
 
-  const validFiles = [];
+    const validFiles = [];
 
-  selectedFiles.forEach((file) => {
-    if (file.type !== "application/pdf") {
-      toast.error(`${file.name} is not a PDF file`);
-    } 
-    else if (file.size > 5 * 1024 * 1024) {
-      toast.error(`${file.name} exceeds 5 MB limit`);
-    } 
-    else {
-      validFiles.push(file);
-    }
-  });
+    selectedFiles.forEach((file) => {
+      if (file.type !== "application/pdf") {
+        toast.error(`${file.name} is not a PDF file`);
+      }
+      else if (file.size > 5 * 1024 * 1024) {
+        toast.error(`${file.name} exceeds 5 MB limit`);
+      }
+      else {
+        validFiles.push(file);
+      }
+    });
 
-  setFiles((prevFiles) => [...prevFiles, ...validFiles]);
+    setFiles((prevFiles) => [...prevFiles, ...validFiles]);
 
-  e.target.value = "";
-};
+    e.target.value = "";
+  };
 
   // Remove one PDF
   const handleRemove = (index) => {
@@ -50,7 +50,7 @@ const handleFileChange = (e) => {
     }
 
 
-     const formData = new FormData();
+    const formData = new FormData();
 
     files.forEach((file) => {
       formData.append("document", file);
@@ -70,6 +70,14 @@ const handleFileChange = (e) => {
 
       toast.success(response.data.message);
 
+      const newDocumentIds = response.data.documents.map(
+        (doc) => doc.documentId
+      );
+      setDocumentIds((prevDocumentIds) => [
+        ...prevDocumentIds,
+        ...newDocumentIds,
+      ]);
+
     } catch (error) {
       toast.error(
         error.response?.data?.message || "Upload failed"
@@ -80,7 +88,7 @@ const handleFileChange = (e) => {
   };
 
 
-   return (
+  return (
     <section className="bg-white border border-gray-200 rounded-2xl p-5">
 
       <h2 className="text-2xl font-bold text-gray-900">
@@ -185,7 +193,7 @@ const handleFileChange = (e) => {
               <FaFilePdf className="text-2xl text-green-600" />
 
               <span className="text-sm text-gray-700 truncate">
-                {file.fileName || file.filename || file.originalname}
+                {file.file}
               </span>
             </div>
           ))}

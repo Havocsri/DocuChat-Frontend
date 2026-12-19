@@ -1,17 +1,17 @@
 import Navbar from "./Components/Navbar"
-import UploadSection from "./Components/UploadSection"
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import Home from "./Pages/Home";
+
 
 function App() {
-  
-
+ 
   return (
     <>
       <Navbar />
-      <UploadSection />
+      <Home/>
       <ToastContainer position="top-right" />
-      </>
+    </>
   )
 }
 
