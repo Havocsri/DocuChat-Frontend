@@ -43,6 +43,12 @@
 - Configured the backend API base URL.
 - Used FormData to upload multiple PDF files.
 
+## How It Works Section
+- Created a How It Works section.
+- Explained the DocuChat workflow in four simple steps.
+- Added icons for each step.
+- Created responsive step cards.
+
 ### Install Dependencies
 - npm install
 

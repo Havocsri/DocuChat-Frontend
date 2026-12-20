@@ -151,7 +151,7 @@ function ChatWindow({ documentIds }) {
             type="button"
             onClick={handleSend}
             disabled={loading}
-            className="bg-blue-600 text-white p-4 rounded-xl hover:bg-blue-700 disabled:opacity-50"
+            className="bg-blue-600 text-white p-4 rounded-xl hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
           >
             <FaPaperPlane />
           </button>

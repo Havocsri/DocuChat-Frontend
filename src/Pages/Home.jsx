@@ -2,6 +2,7 @@ import UploadSection from "../Components/UploadSection";
 import { useState } from "react";
 import ChatWindow from "../Components/ChatWindow";
 import Features from "../Components/Features";
+import HowItWorks from "../Components/HowItWorks";
 function Home() {
     const [documentIds, setDocumentIds] = useState([]);
     return (
@@ -12,6 +13,7 @@ function Home() {
 
             </div>
             <Features />
+            <HowItWorks/>
         </>
     );
 }

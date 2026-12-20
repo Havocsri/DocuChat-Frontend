@@ -50,7 +50,7 @@ function Features() {
           {features.map((feature, index) => (
             <div
               key={index}
-              className="bg-white border border-gray-200 rounded-xl p-6 min-h-64 hover:shadow-md transition"
+              className="bg-white border border-gray-200 rounded-xl p-6 min-h-64 hover:shadow-md cursor-pointer transition"
             >
 
               <div className="text-3xl text-blue-600 mb-4">
