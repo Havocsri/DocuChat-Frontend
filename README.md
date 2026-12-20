@@ -26,6 +26,9 @@
 - Displays answers based on uploaded documents.
 - Added loading and error handling.
 - Added Markdown rendering for chatbot responses.
+- Added functionality to delete uploaded PDF documents.
+- Updates the document list after successful deletion.
+- Implemented light and dark mode support.
 
 ## Features Section
 
@@ -42,6 +45,9 @@
 - Created a separate API service using Axios.
 - Configured the backend API base URL.
 - Used FormData to upload multiple PDF files.
+- Sends PDF deletion requests.
+- Sends user questions to the backend.
+- Receives responses from backend APIs
 
 ## How It Works Section
 - Created a How It Works section.
@@ -55,6 +61,17 @@
 - Added quick navigation links.
 - Added copyright information.
 - Added a Back to Top button.
+
+## Component	                  Purpose
+App.jsx	                        Main application
+Navbar	                        Navigation and theme toggle
+Home	                        Integrates homepage sections
+UploadSection	                PDF selection, upload and deletion
+ChatWindow	                    Question and answer interface
+Features	                    Displays application features
+HowItWorks	                    Explains application workflow
+Footer	                        Navigation links and copyright
+API.js	                        Connects frontend with backend APIs
 
 ### Install Dependencies
 - npm install

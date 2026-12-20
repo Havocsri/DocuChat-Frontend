@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "https://docuchat-ai-app.onrender.com/api",
+   baseURL: "https://docuchat-ai-app.onrender.com/",
   withCredentials: true
 });
 

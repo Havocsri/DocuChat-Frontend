@@ -87,6 +87,33 @@ function UploadSection({ setDocumentIds }) {
     }
   };
 
+  // Remove uploaded PDF
+const handleDeleteUploaded = async (documentId, fileName) => {
+    try {
+       await API.delete(`/documents/${documentId}`, {
+  data: {
+    file: fileName
+  }
+});
+
+        setUploadedFiles((prev) =>
+            prev.filter((file) => file.documentId !== documentId)
+        );
+
+        setDocumentIds((prev) =>
+            prev.filter((id) => id !== documentId)
+        );
+
+        toast.success("Document deleted successfully");
+
+    } catch (error) {
+        toast.error(
+            error.response?.data?.message || "Document deletion failed"
+        );
+    }
+};
+  
+
   return (
     <section className="bg-white border border-gray-200 rounded-2xl p-5 dark:border-zinc-700 dark:text-white dark:bg-black">
 
@@ -184,18 +211,25 @@ function UploadSection({ setDocumentIds }) {
             Uploaded Documents ({uploadedFiles.length})
           </h3>
 
-          {uploadedFiles.map((file, index) => (
-            <div
-              key={file.documentId || index}
-              className="flex items-center gap-3 border rounded-lg p-3 mb-3 dark:border-zinc-700 dark:bg-gray-800"
-            >
-              <FaFilePdf className="text-2xl text-green-600" />
+          {uploadedFiles.map((file) => (
+       <div
+         key={file.documentId}
+         className="flex items-center justify-between border rounded-lg p-3 mb-3 dark:border-zinc-700 dark:bg-gray-800" >
+          <div className="flex items-center gap-3 min-w-0">
+            <FaFilePdf className="text-2xl text-green-600" />
 
-              <span className="text-sm text-gray-700 truncate dark:text-gray-300">
+            <span className="text-sm text-gray-700 truncate dark:text-gray-300">
                 {file.file}
-              </span>
-            </div>
-          ))}
+            </span>
+          </div>
+
+        <button
+            onClick={() => handleDeleteUploaded(file.documentId, file.file)}
+            className="text-red-500 ml-3" >
+            <FaTimes />
+        </button>
+     </div>
+))}
 
         </div>
       )}
