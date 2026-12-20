@@ -49,7 +49,6 @@ function UploadSection({ setDocumentIds }) {
       return;
     }
 
-
     const formData = new FormData();
 
     files.forEach((file) => {
@@ -73,6 +72,7 @@ function UploadSection({ setDocumentIds }) {
       const newDocumentIds = response.data.documents.map(
         (doc) => doc.documentId
       );
+
       setDocumentIds((prevDocumentIds) => [
         ...prevDocumentIds,
         ...newDocumentIds,
@@ -87,28 +87,27 @@ function UploadSection({ setDocumentIds }) {
     }
   };
 
-
   return (
-    <section className="bg-white border border-gray-200 rounded-2xl p-5">
+    <section className="bg-white border border-gray-200 rounded-2xl p-5 dark:border-zinc-700 dark:text-white dark:bg-black">
 
-      <h2 className="text-2xl font-bold text-gray-900">
+      <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
         Upload Your Documents
       </h2>
 
-      <p className="text-gray-500 mt-2 mb-6">
+      <p className="text-gray-500 mt-2 mb-6 dark:text-gray-400">
         Upload multiple PDFs and get started.
       </p>
 
       {/* Upload Box */}
-      <div className="border-2 border-dashed border-blue-300 rounded-xl p-8 text-center bg-blue-50">
+      <div className="border-2 border-dashed border-blue-300 rounded-xl p-8 text-center bg-blue-50 dark:border-blue-700 dark:bg-gray-800">
 
         <FaCloudUploadAlt className="text-5xl text-blue-600 mx-auto mb-4" />
 
-        <h3 className="font-semibold text-gray-800">
+        <h3 className="font-semibold text-gray-800 dark:text-white">
           Select your PDF documents
         </h3>
 
-        <p className="text-sm text-gray-500 mt-2">
+        <p className="text-sm text-gray-500 mt-2 dark:text-gray-400">
           Choose one or multiple PDF files
         </p>
 
@@ -130,7 +129,7 @@ function UploadSection({ setDocumentIds }) {
         <div className="mt-6">
 
           <div className="flex justify-between items-center mb-4">
-            <h3 className="font-semibold text-gray-800">
+            <h3 className="font-semibold text-gray-800 dark:text-white">
               Selected Documents ({files.length})
             </h3>
 
@@ -146,12 +145,12 @@ function UploadSection({ setDocumentIds }) {
             {files.map((file, index) => (
               <div
                 key={index}
-                className="flex justify-between items-center border rounded-lg p-3"
+                className="flex justify-between items-center border rounded-lg p-3 dark:border-zinc-700 dark:bg-gray-800"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <FaFilePdf className="text-2xl text-red-500 shrink-0" />
 
-                  <span className="text-sm text-gray-700 truncate">
+                  <span className="text-sm text-gray-700 truncate dark:text-gray-300">
                     {file.name}
                   </span>
                 </div>
@@ -181,18 +180,18 @@ function UploadSection({ setDocumentIds }) {
       {uploadedFiles.length > 0 && (
         <div className="mt-6">
 
-          <h3 className="font-semibold text-gray-800 mb-4">
+          <h3 className="font-semibold text-gray-800 mb-4 dark:text-white">
             Uploaded Documents ({uploadedFiles.length})
           </h3>
 
           {uploadedFiles.map((file, index) => (
             <div
               key={file.documentId || index}
-              className="flex items-center gap-3 border rounded-lg p-3 mb-3"
+              className="flex items-center gap-3 border rounded-lg p-3 mb-3 dark:border-zinc-700 dark:bg-gray-800"
             >
               <FaFilePdf className="text-2xl text-green-600" />
 
-              <span className="text-sm text-gray-700 truncate">
+              <span className="text-sm text-gray-700 truncate dark:text-gray-300">
                 {file.file}
               </span>
             </div>
