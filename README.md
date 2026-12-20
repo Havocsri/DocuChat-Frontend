@@ -49,6 +49,13 @@
 - Added icons for each step.
 - Created responsive step cards.
 
+## Footer Section
+
+- Created a clean and responsive footer.
+- Added quick navigation links.
+- Added copyright information.
+- Added a Back to Top button.
+
 ### Install Dependencies
 - npm install
 
